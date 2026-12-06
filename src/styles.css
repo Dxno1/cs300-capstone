@@ -1,1 +1,313 @@
-/* Write your own responsive styles and focus treatment here. */
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #202b3c;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: #3157c8;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #f2a93b;
+  outline-offset: 3px;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.site-header {
+  background: #17243a;
+  color: #ffffff;
+  padding: 32px 6%;
+}
+
+.header-content {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.site-label,
+.eyebrow {
+  color: #6d83dc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-header .site-label {
+  color: #aebcfb;
+}
+
+.site-header h1 {
+  margin: 10px 0;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.header-description {
+  color: #d0d8e7;
+  line-height: 1.6;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 28px auto 0;
+}
+
+.navigation a {
+  color: #e6ebf5;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.navigation a:hover,
+.navigation a.active {
+  background: #344a70;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.main-content {
+  width: min(1100px, 88%);
+  min-height: 60vh;
+  margin: 40px auto;
+}
+
+.page-heading {
+  margin-bottom: 28px;
+}
+
+.page-heading h2,
+.book-details h2 {
+  margin: 8px 0;
+  color: #17243a;
+  font-size: 2rem;
+}
+
+.page-heading p:last-child {
+  color: #647084;
+  line-height: 1.6;
+}
+
+.book-grid,
+.session-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.book-card,
+.session-card,
+.book-details,
+.empty-plan,
+.reading-form-page {
+  background: #ffffff;
+  border: 1px solid #e2e7f0;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 5px 18px rgba(25, 42, 70, 0.06);
+}
+
+.book-card h3,
+.session-card h3 {
+  margin: 10px 0;
+  color: #17243a;
+  font-size: 1.25rem;
+}
+
+.book-category {
+  display: inline-block;
+  color: #3157c8;
+  background: #edf1ff;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.book-card p,
+.session-card p,
+.book-details p {
+  color: #647084;
+  line-height: 1.6;
+}
+
+.book-card a,
+.session-card a,
+.book-details a,
+.empty-plan a {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.search-field {
+  width: 100%;
+  max-width: 500px;
+  padding: 13px 15px;
+  border: 1px solid #cbd3e1;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.form-field label {
+  color: #26354d;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd3e1;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.reading-form-page {
+  max-width: 650px;
+}
+
+.reading-form-page button {
+  border: 0;
+  border-radius: 8px;
+  background: #3157c8;
+  color: #ffffff;
+  padding: 13px 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reading-form-page button:hover {
+  background: #2445a8;
+}
+
+.form-error {
+  color: #b42318;
+  font-weight: 700;
+}
+
+.empty-plan {
+  margin-top: 28px;
+}
+
+.site-footer {
+  padding: 24px 6%;
+  background: #17243a;
+  color: #d0d8e7;
+  text-align: center;
+}
+
+.not-found-page {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+@media (max-width: 850px) {
+  .book-grid,
+  .session-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    padding: 26px 6%;
+  }
+
+  .navigation {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .navigation a {
+    width: fit-content;
+  }
+
+  .main-content {
+    width: 90%;
+    margin: 28px auto;
+  }
+
+  .book-grid,
+  .session-list {
+    grid-template-columns: 1fr;
+  }
+
+  .book-card,
+  .session-card,
+  .book-details,
+  .empty-plan,
+  .reading-form-page {
+    padding: 19px;
+  }
+
+  .page-heading h2,
+  .book-details h2 {
+    font-size: 1.65rem;
+  }
+}
+.search-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 500px;
+  margin: 24px 0;
+}
+
+.search-container label {
+  font-weight: 700;
+  color: #26354d;
+}
+
+.search-field {
+  width: 100%;
+  max-width: none;
+  padding: 14px 16px;
+  border: 1px solid #cbd3e1;
+  border-radius: 9px;
+  font-size: 1rem;
+  background: #ffffff;
+}
