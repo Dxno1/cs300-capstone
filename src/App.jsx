@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
   Routes,
@@ -21,8 +22,26 @@ function NotFoundPage() {
 }
 
 export default function App() {
-  const [sessions, setSessions] = useState([]);
+  const [sessions, setSessions] = useState(() => {
+    try {
+      const savedSessions = localStorage.getItem(
+        "reading-explorer-sessions"
+      );
+
+      return savedSessions ? JSON.parse(savedSessions) : [];
+    } catch {
+      return [];
+    }
+  });
+
   const [books, setBooks] = useState([]);
+
+  useEffect(() => {
+    localStorage.setItem(
+      "reading-explorer-sessions",
+      JSON.stringify(sessions)
+    );
+  }, [sessions]);
 
   useEffect(() => {
     async function loadBooks() {
